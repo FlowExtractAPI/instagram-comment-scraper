@@ -1,98 +1,81 @@
-# 📷 Instagram Reel Comment Scraper — Extract Comments from Public Instagram Reels
+**[Instagram Comment Scraper](https://apify.com/dz_omar/instagram-comment-scraper?fpr=smcx63)** extracts **top-level comments from any public Instagram Reel** — **comment text, author, timestamp and likes**. Paste reel URLs and get clean comment data: no login, no cookies, no Instagram account.
 
-**Instagram Reel Comment Scraper** extracts top-level comments from any public Instagram Reel — author, text, timestamp, likes. No login, no cookies, no Instagram account required.
+Perfect for **social media analysts**, **brand monitoring teams** and **researchers** who need Instagram comment data without scrolling and copy-pasting.
 
-Perfect for **social media analysts**, **brand monitoring teams**, and **researchers** who need Instagram Reel comment data without manually scrolling and copy-pasting.
+## What does Instagram Comment Scraper do?
 
----
+- **Any public reel** — `/reel/`, `/reels/`, `/p/` and `/<username>/reel/` links all work.
+- **Comment data** — text, ISO and Unix timestamps, like count and reply count.
+- **Author data** — username, ID, verified flag and profile picture.
+- **Exact limits** — stops as soon as the per-URL limit is reached; never over-fetches.
+- **Robust bulk runs** — each URL is processed independently; one failed reel doesn't stop the others.
 
-## Why scrape Instagram Reel comments?
+### What data can you extract from Instagram comments?
 
-Instagram Reel comments are a direct read on audience sentiment, engagement quality, and what people actually say about a video — signal that likes and view counts don't capture. Common use cases:
-
-- **Sentiment analysis**: pull comments on a product launch or campaign reel and run them through a sentiment model.
-- **Competitor monitoring**: see what audiences are saying on a competitor's reels.
-- **Influencer vetting**: check whether an influencer's comment section looks like real engagement.
-- **Research datasets**: build a labeled dataset of public comment text for NLP work.
-- **Community management**: export comments for review outside the Instagram app.
-
----
-
-## What data can Instagram Reel Comment Scraper extract?
-
-### 💬 Comment content
-- `text` — the comment body
-- `created_at` — when the comment was posted, as an ISO 8601 date
-- `created_at_unix` — the same timestamp as a raw Unix seconds value
-- `like_count` — likes on the comment
-
-### 👤 Author
-- `user.username`, `user.id`, `user.is_verified`, `user.profile_pic_url`
-
-### 🆔 Identifiers
-- `id` / `pk` — the comment's unique Instagram ID
-- `child_comment_count` — number of replies (replies themselves aren't fetched yet — see Limitations)
-
-### 🔗 Source metadata
-- `source_url` — the input URL this comment came from
-
----
-
-## ⚙️ How to use Instagram Reel Comment Scraper
-
-### `urls` (Array, required)
-
-One or more public Instagram Reel URLs. Instagram links to the same reel using several different URL shapes — all of them work here.
-
-| Input value | What it extracts |
+| Category | Fields |
 |---|---|
-| `https://www.instagram.com/reels/<shortcode>/` or `/reel/<shortcode>/` | Comments on that reel |
-| `https://www.instagram.com/p/<shortcode>/` | Also works — Instagram often serves reels under `/p/` links too |
-| `https://www.instagram.com/<username>/reel/<shortcode>/` | Same, with a username prefix |
+| 💬 Comment | `text`, `created_at`, `created_at_unix`, `like_count` |
+| 👤 Author | `user.username`, `user.id`, `user.is_verified`, `user.profile_pic_url` |
+| 🆔 Identifiers | `id` / `pk`, `child_comment_count`, `parent_comment_id` |
+| 🔗 Source | `source_url` |
+
+### Why scrape Instagram Reel comments?
+
+- **Sentiment analysis** — comments on a launch or campaign reel, through a sentiment model.
+- **Competitor monitoring** — what audiences say on a competitor's reels.
+- **Influencer vetting** — whether a comment section looks like real engagement.
+- **Research datasets** — labeled public comment text for NLP work.
+- **Community management** — export comments for review outside the app.
+
+### Why use Instagram Comment Scraper on Apify?
+
+Running it on Apify gives you **API access**, **scheduling**, **monitoring**, **integrations** (Make, Zapier, n8n, webhooks) and **automatic proxy selection** without managing infrastructure.
+
+## How to scrape Instagram comments
+
+1. Open [Instagram Comment Scraper](https://apify.com/dz_omar/instagram-comment-scraper?fpr=smcx63) in Apify Console.
+2. Paste one or more public reel URLs into **URLs**.
+3. Set **Max comments per URL** (start small: `20`; `0` = every available comment).
+4. Click **Start**.
+5. Download the comments as JSON, CSV or Excel, or fetch them over the API.
+
+## How much does it cost to scrape Instagram comments?
+
+You pay only for comments delivered to your dataset:
+
+| Event | FREE | BRONZE | SILVER | GOLD |
+|---|---|---|---|---|
+| Comment | $0.002 | $0.0005 | $0.00035 | $0.0003 |
+
+- **1,000 comments** cost about **$2** on the FREE plan price and **$0.30** on GOLD.
+- Nothing is charged for a failed URL or a duplicate.
+- Set a **maximum cost per run** — the Actor stops taking new work when it's reached.
+
+## Input and output examples
+
+### Input
 
 ```json
 {
     "urls": [
         { "url": "https://www.instagram.com/reels/DTvy2W3ErPl/" }
-    ]
+    ],
+    "maxCommentsPerUrl": 100
 }
 ```
 
-### `maxCommentsPerUrl` (Integer)
-- **Default**: `100`
-- Maximum comments to collect per URL. Set to `0` to collect every available comment. The actor stops fetching as soon as this limit is reached — it never over-fetches then discards.
+| Input value | What it extracts |
+|---|---|
+| `https://www.instagram.com/reels/<shortcode>/` or `/reel/<shortcode>/` | Comments on that reel |
+| `https://www.instagram.com/p/<shortcode>/` | Also works — Instagram often serves reels under `/p/` |
+| `https://www.instagram.com/<username>/reel/<shortcode>/` | Same, with a username prefix |
 
-```json
-{
-    "urls": [{ "url": "https://www.instagram.com/reels/DTvy2W3ErPl/" }],
-    "maxCommentsPerUrl": 0
-}
-```
+| Field | Default | What it does |
+|---|---|---|
+| `urls` | — (required) | Public reel URLs |
+| `maxCommentsPerUrl` | `100` | Comments per URL; `0` = all available |
 
-### 🔐 Authentication
-
-None required. Works on public reels without an Instagram login.
-
----
-
-## 💰 Pricing
-
-This actor uses **Pay-Per-Event** pricing: you're charged only for comments that are actually delivered to your dataset. Nothing is charged for a URL that fails, a duplicate, or any comment that doesn't make it into your results.
-
-| Plan | Price per comment | Price per 1,000 comments |
-|---|---:|---:|
-| FREE | $0.0020 | $2.00 |
-| BRONZE | $0.0005 | $0.50 |
-| SILVER | $0.00035 | $0.35 |
-| GOLD | $0.0003 | $0.30 |
-
-Set a **Max cost per run** in the run configuration to cap total spend — the actor stops accepting new work as soon as that limit is reached, and you're never charged past it.
-
-> 💡 Tip: Start with `maxCommentsPerUrl` set to a small number (e.g. 20) to confirm a URL works before running a full extraction.
-
----
-
-## 📊 Sample Output
+### Output
 
 ```json
 {
@@ -115,72 +98,78 @@ Set a **Max cost per run** in the run configuration to cap total spend — the a
 }
 ```
 
----
+## Other Actors you might need
 
-## ❓ Frequently Asked Questions
+<!-- RECOMMENDED:START (generated by apify-actor-forge/tools/recommend.py; edits inside are overwritten) -->
 
-**Do I need an Instagram account to use this actor?**
+| Actor | What it adds |
+|---|---|
+| **[Instagram Story Downloader](https://apify.com/dz_omar/instagram-story-downloader?fpr=smcx63)** | Highlights to MP4 & JPG, No Login |
+| **[Facebook Comment Scraper](https://apify.com/dz_omar/facebook-comment-scraper?fpr=smcx63)** | Comments & threaded replies from Facebook reels, videos, photos, posts & groups |
+| **[Facebook Ads Scraper Pro](https://apify.com/dz_omar/facebook-ads-scraper-pro?fpr=smcx63)** | Extract Facebook Ad Library data: creatives, targeting & metrics. |
+| **[Skool Scraper Pro](https://apify.com/dz_omar/skool-scraper-pro?fpr=smcx63)** | Skool communities by keyword: courses, lessons, posts, comments & video downloads |
+| **[TikTok Transcript & Video Scraper](https://apify.com/dz_omar/tiktok-video-downloader?fpr=smcx63)** | Extract spoken transcripts from TikTok videos as text, SRT or WebVTT with timestamps. |
+
+<!-- RECOMMENDED:END -->
+
+## Frequently asked questions
+
+### Do I need an Instagram account?
+
 No — only public reels are supported, and no login is required.
 
-**Can I scrape private reels?**
-No — only publicly visible reels are supported.
+### Does it fetch replies?
 
-**Can I scrape Instagram posts, not just reels?**
-This actor is built and tested for Reels — `/reel/`, `/reels/`, and `/p/` links all work, since Instagram uses all three interchangeably for reels. Comment extraction isn't restricted by content type, so a link to a non-reel post will often work too, but Reels are the only officially supported and tested case.
+Not yet — only top-level comments. `child_comment_count` tells you how many replies exist.
 
-**Can I scrape multiple reels in one run?**
-Yes — add multiple entries to `urls`. Each is processed independently; if one fails (deleted, private, invalid URL) the others still run.
+### Can I scrape posts and photos, not just reels?
 
-**Does this fetch comment replies?**
-Not yet — only top-level comments are extracted in this version.
+The Actor is built and tested for Reels. Other content types are out of scope.
 
-**What happens if a URL is invalid or the reel is gone?**
-That URL is skipped with a logged error; the run continues with the remaining URLs.
+### Can I scrape private reels?
 
-**How much does it cost to scrape Instagram Reel comments?**
-This actor uses Pay-Per-Event pricing — see the Pricing section above for exact tier prices. You're only charged for comments actually delivered to your dataset.
+No — only publicly visible reels.
 
----
+### Which proxy does it use?
 
-## ⚠️ Limitations
+Selection is automatic: paying users get a dedicated residential proxy with fallback to Apify Proxy; other users get Apify's residential proxy.
 
-- **Only Reels are supported.** Posts, photos, and other Instagram content types are out of scope.
-- **Replies are not extracted.** Only top-level comments are returned; `child_comment_count` tells you how many replies exist, but they aren't fetched in this version.
-- **Total comment counts** are best-effort — Instagram reports a total for most reels, but it isn't guaranteed present on every run.
-- **Instagram changes over time.** If a run unexpectedly starts returning zero comments, it likely means Instagram changed something on their end — please report it.
-
----
-
-## ⚖️ Legal & Ethical Use
-
-This actor extracts **publicly visible data** from Instagram — the same comments any visitor can see without logging in.
-
-**Please use this tool responsibly:**
-- Only extract data from reels you are authorized to analyze.
-- Comply with [Instagram's Terms of Use](https://help.instagram.com/581066165581870) and applicable data protection regulations (GDPR, CCPA, etc.).
-- Do not use extracted data for spam, harassment, or unsolicited outreach.
-
----
-
-## 🌐 Proxy Support
-
-| User tier | Proxy used |
-|---|---|
-| 💎 Paying (dedicated proxy configured) | Dedicated residential proxy, with automatic fallback to Apify Proxy |
-| 🆓 Free | Apify Proxy (residential) |
-
----
-
-## 🚫 Error Handling
+### Why did a URL return nothing?
 
 | Situation | What you see | What to do |
 |---|---|---|
-| URL isn't a valid instagram.com media URL | Rejected before the run starts, logged as a warning | Use a `/reel/`, `/reels/`, or `/p/` URL |
-| Reel is deleted, private, or geo-blocked | `URL X/Y could not be loaded — skipping` | Confirm the reel is public and still exists |
-| Instagram changed something on their end | `comments could not be retrieved` | Report the issue so the actor can be updated |
+| URL isn't a valid instagram.com media URL | Rejected before the run starts, logged as a warning | Use a `/reel/`, `/reels/` or `/p/` URL |
+| Reel is deleted, private or geo-blocked | `URL X/Y could not be loaded — skipping` | Confirm the reel is public and still exists |
+| Instagram changed something | `comments could not be retrieved` | Report it so the Actor can be updated |
+
+Total comment counts are best-effort: Instagram reports a total for most reels, but not always.
+
+### Is it legal to scrape Instagram comments?
+
+The Actor extracts publicly visible comments. Comply with [Instagram's Terms of Use](https://help.instagram.com/581066165581870) and data-protection rules (GDPR, CCPA), and don't use the data for spam, harassment or unsolicited outreach. This is not legal advice.
+
+### Can I use Instagram Comment Scraper in Make, Zapier, n8n or my own code?
+
+Yes — through Apify's integrations, or with the Apify API and client libraries.
+
+## Support
+
+- 🌐 **Website:** [flowextractapi.com](https://flowextractapi.com)
+- 📧 **Email:** [support@flowextractapi.com](mailto:support@flowextractapi.com)
+- 💬 **GitHub:** [FlowExtractAPI](https://github.com/FlowExtractAPI)
+- 💼 **LinkedIn:** [flowextract-api](https://www.linkedin.com/in/flowextract-api/)
+- 🐦 **X (Twitter):** [@FlowExtractAPI](https://x.com/FlowExtractAPI)
+- 📱 **Facebook:** [flowextractapi](https://www.facebook.com/flowextractapi)
+- 🎵 **TikTok:** [@flowextractapi](https://www.tiktok.com/@flowextractapi)
+
+## Legal & compliance
+
+- **Public data only** — comments visible to any visitor, no login, no cookies.
+- **Rate limiting** — modest request rates with back-off.
+- **Data protection** — no storage of personal information beyond your own dataset.
+- **Commercial use** — suitable for business intelligence and research.
+- No affiliation with or endorsement by Instagram or Meta is implied.
 
 ---
 
-## 🌟 Related Actors
-
-- **[Facebook Comment Scraper](https://apify.com/dz_omar/facebook-comment-scraper?fpr=smcx63)** — the same approach applied to Facebook reels, posts, photos, and videos.
+*Instagram Comment Scraper — by FlowExtract API. Turn any website into structured data.*
