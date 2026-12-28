@@ -1,11 +1,11 @@
-**[Instagram Comment Scraper](https://apify.com/dz_omar/instagram-comment-scraper?fpr=smcx63)** extracts **top-level comments from any public Instagram Reel** — **comment text, author, timestamp and likes**. Paste reel URLs and get clean comment data: no login, no cookies, no Instagram account.
+**[Instagram Comment Scraper](https://apify.com/dz_omar/instagram-comment-scraper?fpr=smcx63)** scrapes the **top-level comments of any public Instagram Reel for $0.25 per 1,000, Apify usage included**: text, author, likes and date. Paste reel links and get clean comment data: no login, no cookies, no Instagram account.
 
 Perfect for **social media analysts**, **brand monitoring teams** and **researchers** who need Instagram comment data without scrolling and copy-pasting.
 
 ## What does Instagram Comment Scraper do?
 
-- **Any public reel** — `/reel/`, `/reels/`, `/p/` and `/<username>/reel/` links all work.
-- **Comment data** — text, ISO and Unix timestamps, like count and reply count.
+- **Top-level comments of any public reel** — `/reel/`, `/reels/`, `/p/` and `/<username>/reel/` links all work.
+- **Comment data** — text, ISO and Unix timestamps and the like count.
 - **Author data** — username, ID, verified flag and profile picture.
 - **Exact limits** — stops as soon as the per-URL limit is reached; never over-fetches.
 - **Robust bulk runs** — each URL is processed independently; one failed reel doesn't stop the others.
@@ -41,15 +41,15 @@ Running it on Apify gives you **API access**, **scheduling**, **monitoring**, **
 
 ## How much does it cost to scrape Instagram comments?
 
-You pay only for comments delivered to your dataset:
+**1,000 comments cost $0.25, and less from the Scale plan up.** You pay only for comments delivered to your dataset. The Apify usage of the run (computing and proxies) is included, and there is no start fee.
 
-| Event | FREE | BRONZE | SILVER | GOLD |
+| Price per 1,000 comments | No paid plan | Starter | Scale | Business and higher |
 |---|---|---|---|---|
-| Comment | $0.002 | $0.0005 | $0.00035 | $0.0003 |
+| Comments | $0.25 | $0.25 | $0.21 | $0.18 |
 
-- **1,000 comments** cost about **$2** on the FREE plan price and **$0.30** on GOLD.
-- Nothing is charged for a failed URL or a duplicate.
-- Set a **maximum cost per run** — the Actor stops taking new work when it's reached.
+- **10,000 comments** cost **$2.50** on Starter and **$1.80** on Business.
+- A failed link or a reel without comments costs nothing. A reel you list twice, in any link form, is read and charged once.
+- Set a **maximum cost per run**: the Actor counts how many comments it covers and stops there.
 
 ## Input and output examples
 
@@ -106,9 +106,9 @@ You pay only for comments delivered to your dataset:
 |---|---|
 | **[Instagram Story Downloader](https://apify.com/dz_omar/instagram-story-downloader?fpr=smcx63)** | Highlights to MP4 & JPG, No Login |
 | **[Facebook Comment Scraper](https://apify.com/dz_omar/facebook-comment-scraper?fpr=smcx63)** | Comments & threaded replies from Facebook reels, videos, photos, posts & groups |
-| **[Facebook Ads Scraper Pro](https://apify.com/dz_omar/facebook-ads-scraper-pro?fpr=smcx63)** | Extract Facebook Ad Library data: creatives, targeting & metrics. |
+| **[Facebook Ads Scraper Pro](https://apify.com/dz_omar/facebook-ads-scraper-pro?fpr=smcx63)** | Ad Library, EU Reach & Targeting |
 | **[Skool Scraper Pro](https://apify.com/dz_omar/skool-scraper-pro?fpr=smcx63)** | Skool communities by keyword: courses, lessons, posts, comments & video downloads |
-| **[TikTok Transcript & Video Scraper](https://apify.com/dz_omar/tiktok-video-downloader?fpr=smcx63)** | Extract spoken transcripts from TikTok videos as text, SRT or WebVTT with timestamps. |
+| **[TikTok Transcript & Video Scraper](https://apify.com/dz_omar/tiktok-video-downloader?fpr=smcx63)** | SRT, Stats & No Watermark |
 
 <!-- RECOMMENDED:END -->
 
@@ -120,7 +120,7 @@ No — only public reels are supported, and no login is required.
 
 ### Does it fetch replies?
 
-Not yet — only top-level comments. `child_comment_count` tells you how many replies exist.
+Not yet — only top-level comments. Instagram does not tell visitors without a login how many replies a comment has, so `child_comment_count` is empty.
 
 ### Can I scrape posts and photos, not just reels?
 
